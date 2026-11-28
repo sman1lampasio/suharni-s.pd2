@@ -207,9 +207,18 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  const res = await fetch(path, { cache: 'no-store', ...init, headers });
+  let res: Response;
+  try {
+    res = await fetch(path, { cache: 'no-store', ...init, headers });
+  } catch (err) {
+    if (path.startsWith('/api/')) {
+      useStaticMode = true;
+      return handleStaticFallback<T>(path, init);
+    }
+    throw err;
+  }
   const contentType = res.headers.get('content-type') || '';
-  if (!contentType.includes('application/json') && (res.status === 404 || res.status === 405 || res.ok)) {
+  if (path.startsWith('/api/') && !contentType.includes('application/json')) {
     useStaticMode = true;
     return handleStaticFallback<T>(path, init);
   }
