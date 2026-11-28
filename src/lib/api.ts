@@ -1,3 +1,21 @@
+import { signInWithPopup, signOut } from 'firebase/auth';
+import { auth, googleProvider } from '../firebase';
+import {
+  deleteClassFromFirestore,
+  deleteMaterialFromFirestore,
+  deleteQuizFromFirestore,
+  deleteSubjectFromFirestore,
+  ensureAdminRecordIfBootstrap,
+  fetchPrivateDataFromFirestore,
+  fetchPublishedCurriculumFromFirestore,
+  isFirebaseAdminUser,
+  saveClassToFirestore,
+  saveMaterialToFirestore,
+  saveQuizToFirestore,
+  saveResultToFirestore,
+  saveSubjectToFirestore,
+  upsertFirebaseUserProfile,
+} from './firestoreService';
 import type {
   AnalyticsSummary,
   ClassRoom,
@@ -196,12 +214,27 @@ export function getYoutubeEmbedUrl(rawUrl: string): string | null {
 
 let useStaticMode = false;
 
+function isFirebaseSessionToken(): boolean {
+  return Boolean(inMemoryToken && inMemoryToken.startsWith('firebase-'));
+}
+
+function mergeById<T extends { id: string }>(primary: T[], secondary: T[]): T[] {
+  const map = new Map<string, T>();
+  for (const item of secondary) {
+    map.set(item.id, item);
+  }
+  for (const item of primary) {
+    map.set(item.id, item);
+  }
+  return Array.from(map.values());
+}
+
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  if (useStaticMode) {
+  if (useStaticMode || (isFirebaseSessionToken() && path !== '/api/auth/status' && path !== '/api/bootstrap' && !path.startsWith('/api/bootstrap?'))) {
     return handleStaticFallback<T>(path, init);
   }
   const headers = new Headers(init.headers);
-  if (inMemoryToken) {
+  if (inMemoryToken && !isFirebaseSessionToken()) {
     headers.set('Authorization', `Bearer ${inMemoryToken}`);
   }
   if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
@@ -229,12 +262,67 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   return data as T;
 }
 
+export async function loginWithFirebaseGoogle(roleHint: UserRole = 'student') {
+  const cred = await signInWithPopup(auth, googleProvider);
+  const fbUser = cred.user;
+  await ensureAdminRecordIfBootstrap();
+  const admin = await isFirebaseAdminUser();
+  if (roleHint === 'teacher' && !admin) {
+    await signOut(auth);
+    throw new Error('Akun Google ini belum terdaftar sebagai admin guru di Firestore.');
+  }
+  const role: UserRole = admin ? 'teacher' : 'student';
+  const account: UserAccount = {
+    id: fbUser.uid,
+    role,
+    name: fbUser.displayName || (role === 'teacher' ? 'Suharni, S.Pd' : 'Siswa SMA'),
+    identifier: role === 'teacher' ? 'GURU-FIREBASE' : fbUser.uid.slice(0, 10).toUpperCase(),
+    className: role === 'teacher' ? 'Pengampu' : 'Umum',
+    email: fbUser.email || '',
+    createdAt: new Date().toISOString(),
+  };
+  await upsertFirebaseUserProfile(account);
+  return {
+    token: `firebase-${fbUser.uid}`,
+    user: account,
+  };
+}
+
+export async function logoutFirebase() {
+  try {
+    if (auth.currentUser) {
+      await signOut(auth);
+    }
+  } catch {
+    // Ignore signout errors
+  }
+}
+
 export async function fetchAuthStatus() {
-  return apiFetch<{
+  await auth.authStateReady();
+  const base = await apiFetch<{
     session: SessionInfo | null;
     hasEnvPasscode: boolean;
     needsFirstRunSetup: boolean;
   }>('/api/auth/status');
+
+  if (auth.currentUser && (isFirebaseSessionToken() || !base.session)) {
+    const fbUser = auth.currentUser;
+    const admin = await isFirebaseAdminUser().catch(() => false);
+    const fbSession: SessionInfo = {
+      sub: fbUser.uid,
+      role: admin ? 'teacher' : 'student',
+      name: fbUser.displayName || (admin ? 'Suharni, S.Pd' : 'Siswa SMA'),
+      identifier: admin ? 'GURU-FIREBASE' : fbUser.uid.slice(0, 10).toUpperCase(),
+      className: admin ? 'Pengampu' : 'Umum',
+      email: fbUser.email || '',
+    };
+    return {
+      ...base,
+      session: fbSession,
+    };
+  }
+  return base;
 }
 
 export async function setupFirstTeacher(payload: {
@@ -277,7 +365,36 @@ export async function loginStudent(payload: {
 }
 
 export async function fetchBootstrap(sync = false) {
-  return apiFetch<BootstrapResponse>(sync ? '/api/bootstrap?sync=1' : '/api/bootstrap');
+  const base = await apiFetch<BootstrapResponse>(sync ? '/api/bootstrap?sync=1' : '/api/bootstrap');
+  try {
+    await auth.authStateReady();
+    const published = await fetchPublishedCurriculumFromFirestore();
+    const mergedSubjects = mergeById(published.subjects, base.subjects);
+    const mergedClasses = mergeById(published.classes, base.classes);
+    const mergedMaterials = mergeById(published.materials, base.materials);
+    const mergedQuizzes = mergeById(published.quizzes, base.quizzes);
+
+    let mergedUsers = base.users;
+    let mergedResults = base.results;
+    if (auth.currentUser) {
+      const admin = await isFirebaseAdminUser().catch(() => false);
+      const priv = await fetchPrivateDataFromFirestore(admin);
+      mergedUsers = mergeById(priv.users, base.users);
+      mergedResults = mergeById(priv.results, base.results);
+    }
+
+    return {
+      ...base,
+      subjects: mergedSubjects,
+      classes: mergedClasses,
+      materials: mergedMaterials,
+      quizzes: mergedQuizzes,
+      users: mergedUsers,
+      results: mergedResults,
+    };
+  } catch {
+    return base;
+  }
 }
 
 export async function createSubject(payload: {
@@ -287,14 +404,22 @@ export async function createSubject(payload: {
   teacherName: string;
   description: string;
 }) {
-  return apiFetch<{ subject: Subject; sheetsSynced: boolean; sheetsMessage?: string }>('/api/subjects', {
+  const res = await apiFetch<{ subject: Subject; sheetsSynced: boolean; sheetsMessage?: string }>('/api/subjects', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  if (auth.currentUser) {
+    await saveSubjectToFirestore(res.subject);
+  }
+  return res;
 }
 
 export async function deleteSubject(id: string) {
-  return apiFetch<{ ok: boolean }>(`/api/subjects/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  const res = await apiFetch<{ ok: boolean }>(`/api/subjects/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (auth.currentUser) {
+    await deleteSubjectFromFirestore(id);
+  }
+  return res;
 }
 
 export async function createClassRoom(payload: {
@@ -304,14 +429,22 @@ export async function createClassRoom(payload: {
   academicYear: string;
   capacity: number;
 }) {
-  return apiFetch<{ classRoom: ClassRoom; sheetsSynced: boolean; sheetsMessage?: string }>('/api/classes', {
+  const res = await apiFetch<{ classRoom: ClassRoom; sheetsSynced: boolean; sheetsMessage?: string }>('/api/classes', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  if (auth.currentUser) {
+    await saveClassToFirestore(res.classRoom);
+  }
+  return res;
 }
 
 export async function deleteClassRoom(id: string) {
-  return apiFetch<{ ok: boolean }>(`/api/classes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  const res = await apiFetch<{ ok: boolean }>(`/api/classes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (auth.currentUser) {
+    await deleteClassFromFirestore(id);
+  }
+  return res;
 }
 
 export async function createStudent(payload: {
@@ -320,10 +453,14 @@ export async function createStudent(payload: {
   className: string;
   email?: string;
 }) {
-  return apiFetch<{ student: UserAccount; sheetsSynced: boolean; sheetsMessage?: string }>('/api/students', {
+  const res = await apiFetch<{ student: UserAccount; sheetsSynced: boolean; sheetsMessage?: string }>('/api/students', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  if (auth.currentUser) {
+    await upsertFirebaseUserProfile(res.student);
+  }
+  return res;
 }
 
 export async function deleteStudent(id: string) {
@@ -350,10 +487,14 @@ export async function createMaterial(payload: {
   htmlContent?: string;
   summary: string;
 }) {
-  return apiFetch<{ material: Material; sheetsSynced: boolean; sheetsMessage?: string }>('/api/materials', {
+  const res = await apiFetch<{ material: Material; sheetsSynced: boolean; sheetsMessage?: string }>('/api/materials', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  if (auth.currentUser) {
+    await saveMaterialToFirestore(res.material, false);
+  }
+  return res;
 }
 
 export async function updateMaterial(
@@ -370,17 +511,25 @@ export async function updateMaterial(
     summary: string;
   }
 ) {
-  return apiFetch<{ material: Material; sheetsSynced: boolean; sheetsMessage?: string }>(
+  const res = await apiFetch<{ material: Material; sheetsSynced: boolean; sheetsMessage?: string }>(
     `/api/materials/${encodeURIComponent(id)}`,
     {
       method: 'PUT',
       body: JSON.stringify(payload),
     }
   );
+  if (auth.currentUser) {
+    await saveMaterialToFirestore(res.material, true);
+  }
+  return res;
 }
 
 export async function deleteMaterial(id: string) {
-  return apiFetch<{ ok: boolean }>(`/api/materials/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  const res = await apiFetch<{ ok: boolean }>(`/api/materials/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (auth.currentUser) {
+    await deleteMaterialFromFirestore(id);
+  }
+  return res;
 }
 
 export async function createQuiz(payload: {
@@ -391,14 +540,22 @@ export async function createQuiz(payload: {
   passingScore: number;
   questions: Array<{ prompt: string; options: string[]; correctIndex: number; explanation: string }>;
 }) {
-  return apiFetch<{ quiz: Quiz; sheetsSynced: boolean; sheetsMessage?: string }>('/api/quizzes', {
+  const res = await apiFetch<{ quiz: Quiz; sheetsSynced: boolean; sheetsMessage?: string }>('/api/quizzes', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+  if (auth.currentUser) {
+    await saveQuizToFirestore(res.quiz);
+  }
+  return res;
 }
 
 export async function deleteQuiz(id: string) {
-  return apiFetch<{ ok: boolean }>(`/api/quizzes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  const res = await apiFetch<{ ok: boolean }>(`/api/quizzes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (auth.currentUser) {
+    await deleteQuizFromFirestore(id);
+  }
+  return res;
 }
 
 export async function submitQuizAnswers(
@@ -406,10 +563,14 @@ export async function submitQuizAnswers(
   answers: Record<string, number>,
   timeSpentSec: number
 ) {
-  return apiFetch<QuizSubmissionFeedback>(`/api/quizzes/${encodeURIComponent(quizId)}/submit`, {
+  const res = await apiFetch<QuizSubmissionFeedback>(`/api/quizzes/${encodeURIComponent(quizId)}/submit`, {
     method: 'POST',
     body: JSON.stringify({ answers, timeSpentSec }),
   });
+  if (auth.currentUser) {
+    await saveResultToFirestore(res.result);
+  }
+  return res;
 }
 
 export async function saveSheetsConfig(payload: { url: string; secret: string; clear?: boolean }) {

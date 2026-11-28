@@ -8,6 +8,7 @@ import {
   getSavedTeacherLogin,
   loginStudent,
   loginTeacher,
+  loginWithFirebaseGoogle,
   saveStudentLogin,
   saveTeacherLogin,
   setupFirstTeacher,
@@ -166,6 +167,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   }
 
+  async function handleGoogleSignIn() {
+    setError('');
+    setLoading(true);
+    try {
+      const res = await loginWithFirebaseGoogle(tab);
+      onAuthenticated(res.token, res.user, rememberMe);
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal masuk dengan akun Google Firebase.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
   function handleClearSavedStudent() {
     clearSavedStudentLogin();
     setSavedStudent(null);
@@ -243,6 +258,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {error}
             </div>
           )}
+
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void handleGoogleSignIn()}
+            className="w-full mb-4 py-2.5 px-4 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+          >
+            <span>Masuk dengan Google (Database Firebase)</span>
+          </button>
 
           {tab === 'student' ? (
             <form onSubmit={handleStudentSubmit} autoComplete="on" className="space-y-4">

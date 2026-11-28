@@ -22,6 +22,7 @@ import {
   fetchAuthStatus,
   fetchBootstrap,
   isSafeDisplayUrl,
+  logoutFirebase,
   resolveAssetUrl,
   setAuthToken,
   type BootstrapResponse,
@@ -125,6 +126,7 @@ export default function App() {
   function handleLogout() {
     setAuthToken(null);
     setSession(null);
+    void logoutFirebase();
     void loadAll(false);
   }
 
