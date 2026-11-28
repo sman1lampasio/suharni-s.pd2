@@ -12,7 +12,7 @@ import {
   Minimize2,
 } from 'lucide-react';
 import type { Material } from '../types';
-import { getYoutubeEmbedUrl, isSafeDisplayUrl } from '../lib/api';
+import { getYoutubeEmbedUrl, isSafeDisplayUrl, resolveAssetUrl } from '../lib/api';
 
 interface MaterialViewerModalProps {
   material: Material | null;
@@ -76,7 +76,7 @@ export const MaterialViewerModal: React.FC<MaterialViewerModalProps> = ({
 
   if (!material) return null;
 
-  const safeUrl = isSafeDisplayUrl(material.fileUrl) ? material.fileUrl : '';
+  const safeUrl = isSafeDisplayUrl(material.fileUrl) ? resolveAssetUrl(material.fileUrl) : '';
   const youtubeEmbed = material.type === 'video' && safeUrl ? getYoutubeEmbedUrl(safeUrl) : null;
   const directShareLink = `${shareBaseUrl || window.location.origin}?materi=${encodeURIComponent(material.id)}`;
 

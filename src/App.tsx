@@ -22,13 +22,14 @@ import {
   fetchAuthStatus,
   fetchBootstrap,
   isSafeDisplayUrl,
+  resolveAssetUrl,
   setAuthToken,
   type BootstrapResponse,
   type SessionInfo,
 } from './lib/api';
 import type { Material, MaterialType, UserAccount } from './types';
 
-const HERO_IMAGE = '/src/assets/images/hero_sma_learning_1795267697024.jpg';
+const HERO_IMAGE = './src/assets/images/hero_sma_learning_1795267697024.jpg';
 
 const FORMAT_META: Record<MaterialType, { label: string; icon: React.ReactNode }> = {
   html: { label: 'HTML Interaktif', icon: <Code2 className="w-4 h-4" /> },
@@ -432,7 +433,10 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                       {filteredMaterials.map((item) => {
                         const meta = FORMAT_META[item.type];
-                        const cover = item.coverImage && isSafeDisplayUrl(item.coverImage) ? item.coverImage : '';
+                        const cover =
+                          item.coverImage && isSafeDisplayUrl(item.coverImage)
+                            ? resolveAssetUrl(item.coverImage)
+                            : '';
                         return (
                           <article
                             key={item.id}

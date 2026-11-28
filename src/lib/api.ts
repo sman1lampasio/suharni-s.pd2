@@ -11,6 +11,7 @@ import type {
   UserAccount,
   UserRole,
 } from '../types';
+import { handleStaticFallback } from './staticFallback';
 
 export interface SessionInfo {
   sub: string;
@@ -149,13 +150,21 @@ export function clearSavedTeacherLogin(): void {
 
 export function isSafeDisplayUrl(url: string): boolean {
   if (!url) return false;
-  if (url.startsWith('/uploads/') || url.startsWith('/src/assets/')) return true;
+  if (url.startsWith('/uploads/') || url.startsWith('/src/assets/') || url.startsWith('./src/assets/')) return true;
   try {
     const parsed = new URL(url);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
   } catch {
     return false;
   }
+}
+
+export function resolveAssetUrl(url: string): string {
+  if (!url) return '';
+  if (url.startsWith('/src/assets/')) {
+    return `.${url}`;
+  }
+  return url;
 }
 
 export function getYoutubeEmbedUrl(rawUrl: string): string | null {
@@ -185,7 +194,12 @@ export function getYoutubeEmbedUrl(rawUrl: string): string | null {
   return null;
 }
 
+let useStaticMode = false;
+
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (useStaticMode) {
+    return handleStaticFallback<T>(path, init);
+  }
   const headers = new Headers(init.headers);
   if (inMemoryToken) {
     headers.set('Authorization', `Bearer ${inMemoryToken}`);
@@ -194,6 +208,11 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
   const res = await fetch(path, { cache: 'no-store', ...init, headers });
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json') && (res.status === 404 || res.status === 405 || res.ok)) {
+    useStaticMode = true;
+    return handleStaticFallback<T>(path, init);
+  }
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
     throw new Error(String(data.error || `Permintaan gagal (HTTP ${res.status})`));
