@@ -1,0 +1,6 @@
+{
+  "name": "LenteraSMA",
+  "description": "Aplikasi media pembelajaran interaktif SMA dengan upload materi multi-format, kuis otomatis real-time, dashboard analitik guru, dan integrasi Google Sheets via Apps Script.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

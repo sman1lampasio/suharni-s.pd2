@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; padding: 20px; background: #f8fafc; color: #0f172a; }
+  .grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 270px; gap: 18px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+  canvas { width: 100%; height: 320px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; display: block; }
+  label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 12px; }
+  input[type=range] { width: 100%; accent-color: #1d4ed8; margin-top: 4px; }
+  .ph-box { padding: 12px; background: #f1f5f9; border-radius: 8px; text-align: center; }
+  .ph-val { font-family: ui-monospace, monospace; font-size: 26px; font-weight: 700; color: #0f172a; }
+  .flask { margin: 14px auto 0; width: 96px; height: 96px; border-radius: 50%; border: 3px solid #64748b; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transition: background-color 0.2s; }
+  .meta { font-size: 12px; color: #475569; margin-top: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="card">
+    <h3 style="margin:0 0 10px;font-size:16px;">Kurva Titrasi Asam Kuat – Basa Kuat (25 mL HCl 0,1 M + NaOH 0,1 M)</h3>
+    <canvas id="g" width="540" height="320"></canvas>
+    <p style="margin:8px 0 0;font-size:12px;color:#475569;">Indikator Fenolftalein (PP): Tak berwarna pada pH &lt; 8,2 dan merah muda/ungu pada pH &ge; 8,2.</p>
+  </div>
+  <div class="card">
+    <div class="ph-box">
+      <div style="font-size:11px;color:#64748b;">pH Campuran Saat Ini</div>
+      <div class="ph-val" id="phOut">1.00</div>
+      <div id="statusOut" style="font-size:12px;font-weight:600;color:#1d4ed8;">Asam Berlebih</div>
+    </div>
+    <div class="flask" id="flask">Erlenmeyer PP</div>
+    <label>Volume NaOH 0,1 M <span id="volOut">0.0 mL</span></label>
+    <input id="vol" type="range" min="0" max="50" step="0.5" value="0" />
+    <div class="meta" id="info"></div>
+  </div>
+</div>
+<script>
+  const cnv = document.getElementById('g'), ctx = cnv.getContext('2d');
+  const volIn = document.getElementById('vol');
+
+  function calcPH(vNaOH) {
+    const Va = 25, Ma = 0.1, Mb = 0.1;
+    const molH = Va * Ma;
+    const molOH = vNaOH * Mb;
+    const vTot = Va + vNaOH;
+    if (Math.abs(molH - molOH) < 1e-6) return 7.0;
+    if (molH > molOH) {
+      const cH = (molH - molOH) / vTot;
+      return -Math.log10(cH);
+    } else {
+      const cOH = (molOH - molH) / vTot;
+      const pOH = -Math.log10(cOH);
+      return 14 - pOH;
+    }
+  }
+
+  function render() {
+    const v = Number(volIn.value);
+    const ph = calcPH(v);
+    document.getElementById('volOut').textContent = v.toFixed(1) + ' mL';
+    document.getElementById('phOut').textContent = ph.toFixed(2);
+
+    const flask = document.getElementById('flask');
+    const st = document.getElementById('statusOut');
+    if (v < 25) {
+      st.textContent = 'Sebelum Titik Ekuivalen (Asam)';
+      st.style.color = '#1d4ed8';
+      flask.style.backgroundColor = '#eff6ff';
+      flask.style.color = '#1e3a8a';
+    } else if (v === 25) {
+      st.textContent = 'Titik Ekuivalen (Netral, pH = 7,00)';
+      st.style.color = '#059669';
+      flask.style.backgroundColor = '#ecfdf5';
+      flask.style.color = '#065f46';
+    } else {
+      st.textContent = 'Basa Berlebih (PP Merah Muda)';
+      st.style.color = '#be185d';
+      flask.style.backgroundColor = '#fbcfe8';
+      flask.style.color = '#831843';
+    }
+
+    document.getElementById('info').innerHTML =
+      'Mol HCl awal: <strong>2,50 mmol</strong><br/>' +
+      'Mol NaOH masuk: <strong>' + (v * 0.1).toFixed(2) + ' mmol</strong><br/>' +
+      'Titik Ekuivalen: <strong>25,0 mL NaOH</strong>';
+
+    ctx.clearRect(0, 0, cnv.width, cnv.height);
+    const padL = 44, padR = 20, padT = 20, padB = 34;
+    const w = cnv.width - padL - padR, h = cnv.height - padT - padB;
+
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    for (let p = 0; p <= 14; p += 2) {
+      const y = padT + h - (p / 14) * h;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = '11px monospace'; ctx.fillText(String(p), 16, y + 4);
+    }
+    for (let m = 0; m <= 50; m += 10) {
+      const x = padL + (m / 50) * w;
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + h); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = '11px monospace'; ctx.fillText(m + 'mL', x - 12, padT + h + 18);
+    }
+
+    // Curve
+    ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let m = 0; m <= 50; m += 0.25) {
+      const yVal = calcPH(m);
+      const px = padL + (m / 50) * w;
+      const py = padT + h - (yVal / 14) * h;
+      if (m === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Equivalence guide
+    const eqX = padL + (25 / 50) * w;
+    const eqY = padT + h - (7 / 14) * h;
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#10b981'; ctx.beginPath(); ctx.moveTo(eqX, padT); ctx.lineTo(eqX, padT + h); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(eqX, eqY, 4, 0, Math.PI * 2); ctx.fill();
+
+    // Current cursor
+    const cx = padL + (v / 50) * w;
+    const cy = padT + h - (ph / 14) * h;
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+  }
+  volIn.addEventListener('input', render);
+  render();
+</script>
+</body>
+</html>

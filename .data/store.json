@@ -1,0 +1,278 @@
+{
+  "teacherCredentials": [],
+  "users": [
+    {
+      "id": "usr-t-adff9e9a",
+      "role": "teacher",
+      "name": "Suharni, S.Pd",
+      "identifier": "NIP-GURU",
+      "className": "Pengampu",
+      "email": "sman3tolitoli@gmail.com",
+      "createdAt": "2026-11-22T12:56:43.471Z"
+    },
+    {
+      "id": "usr-t1",
+      "role": "teacher",
+      "name": "Suharni, S.Pd.",
+      "identifier": "198405162010012014",
+      "className": "Pengampu Kimia SMA",
+      "email": "suharni.kimia@gmail.com",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "usr-t-260f9821",
+      "role": "teacher",
+      "name": "Guru Pengampu",
+      "identifier": "NIP-GURU",
+      "className": "Pengampu",
+      "email": "hamdani.sma3@gmail.com",
+      "createdAt": "2026-11-22T14:32:10.540Z"
+    },
+    {
+      "id": "usr-t-c132834a",
+      "role": "teacher",
+      "name": "Suharni, S.Pd",
+      "identifier": "NIP-GURU",
+      "className": "Pengampu",
+      "email": "suharni.kimia@gmail.com",
+      "createdAt": "2026-11-22T21:30:29.206Z"
+    },
+    {
+      "id": "usr-t-6300dd26",
+      "role": "teacher",
+      "name": "Suharni, S.Pd",
+      "identifier": "NIP-GURU",
+      "className": "Pengampu",
+      "email": "suharni.kimia@gmail.com",
+      "createdAt": "2026-11-22T21:45:51.125Z"
+    },
+    {
+      "id": "usr-s-95e6102f",
+      "role": "student",
+      "name": "Contoh Siswa",
+      "identifier": 2026123,
+      "className": "X A",
+      "email": "contohsiswa@gmail.com",
+      "createdAt": "2026-11-22T21:47:37.318Z"
+    },
+    {
+      "id": "usr-t-2291c04e",
+      "role": "teacher",
+      "name": "Suharni, S.Pd",
+      "identifier": "199611172025212025",
+      "className": "Pengampu",
+      "email": "suharnibahar22@gmail.com",
+      "createdAt": "2026-11-22T23:08:27.554Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls-1",
+      "name": "X MIPA 1",
+      "gradeLevel": "X",
+      "homeroomTeacher": "Suharni, S.Pd.",
+      "academicYear": "2026/2027",
+      "capacity": 34
+    },
+    {
+      "id": "cls-569aac14",
+      "name": "XIA",
+      "gradeLevel": "X",
+      "homeroomTeacher": "Suharni, S.Pd",
+      "academicYear": "2026/2027",
+      "capacity": 36
+    },
+    {
+      "id": "cls-bf133669",
+      "name": "XI A",
+      "gradeLevel": "XI",
+      "homeroomTeacher": "Suharni, S.Pd",
+      "academicYear": "2026/2027",
+      "capacity": 32
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sub-kim-x",
+      "code": "KIM-X",
+      "name": "Kimia X · Struktur Atom & Ikatan Kimia",
+      "gradeLevel": "X",
+      "teacherName": "Suharni, S.Pd.",
+      "description": "Konfigurasi elektron, sistem periodik unsur, ikatan ion, kovalen, dan tata nama senyawa.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "sub-kim-xi",
+      "code": "KIM-XI",
+      "name": "Kimia XI · Termokimia, Laju & Asam-Basa",
+      "gradeLevel": "XI",
+      "teacherName": "Suharni, S.Pd.",
+      "description": "Stoikiometri larutan, perubahan entalpi (ΔH), teori tumbukan, kesetimbangan kimia, dan titrasi pH.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "sub-kim-xii",
+      "code": "KIM-XII",
+      "name": "Kimia XII · Sifat Koligatif & Elektrokimia",
+      "gradeLevel": "XII",
+      "teacherName": "Suharni, S.Pd.",
+      "description": "Penurunan titik beku, tekanan osmotik, sel Volta, elektrolisis, dan kimia unsur.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "sub-4d2d05ae",
+      "code": "MIK-COBA",
+      "name": "Kima",
+      "gradeLevel": "X",
+      "teacherName": "Suharni",
+      "description": "",
+      "createdAt": "2026-11-22T12:58:24.820Z"
+    },
+    {
+      "id": "sub-77ceadb6",
+      "code": "KIM-XI",
+      "name": "Kimia Kelas XI",
+      "gradeLevel": "XI",
+      "teacherName": "Suharni, S.Pd",
+      "description": "Kimia dalam Proyek Nyata",
+      "createdAt": "2026-11-23T13:06:17.857Z"
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-b6056a9c",
+      "title": "LAJU REAKSI Kimia dalam Proyek Nyata",
+      "subjectId": "sub-umum",
+      "subjectName": "Kimia SMA (Umum)",
+      "className": "Semua Kelas",
+      "type": "ebook",
+      "fileUrl": "/uploads/mat-b6056a9c.html",
+      "fileName": "LAJU REAKSI Kimia dalam Proyek Nyata",
+      "summary": "Project-Based Learning (PjBL) terintegrasi STEM dengan scaffolding untuk mengembangkan literasi kimia dan kemampuan berpikir komputasional.",
+      "createdBy": "Suharni, S.Pd",
+      "createdAt": "2026-11-23T13:54:11.285Z"
+    },
+    {
+      "id": "mat-cb410c86",
+      "title": "Coba Ibu suha",
+      "subjectId": "sub-4d2d05ae",
+      "subjectName": "Kima",
+      "className": "X MIPA 1",
+      "type": "html",
+      "fileUrl": "",
+      "fileName": "Coba Ibu suha",
+      "summary": "Tes Ibu suha",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T13:16:51.267Z"
+    },
+    {
+      "id": "mat-0dda8016",
+      "title": "coba",
+      "subjectId": "sub-kim-x",
+      "subjectName": "Kimia X · Struktur Atom & Ikatan Kimia",
+      "className": "X MIPA 1",
+      "type": "ebook",
+      "fileUrl": "https://online.fliphtml5.com/hamdani-kafi/permendagri-83-2022-archive-code/",
+      "fileName": "coba",
+      "summary": "Tes",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T12:18:18.493Z"
+    },
+    {
+      "id": "mat-1",
+      "title": "Simulasi Teori Tumbukan & Faktor Laju Reaksi Kimia",
+      "subjectId": "sub-kim-xi",
+      "subjectName": "Kimia XI · Termokimia, Laju & Asam-Basa",
+      "className": "XI MIPA 1",
+      "type": "html",
+      "fileUrl": "/uploads/mat-1.html",
+      "fileName": "simulasi-laju-reaksi-kimia.html",
+      "htmlContent": "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<style>\n  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }\n  body { margin: 0; padding: 20px; background: #f8fafc; color: #0f172a; }\n  .wrap { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: 1fr 280px; gap: 18px; }\n  @media (max-width: 720px) { .wrap { grid-template-columns: 1fr; } }\n  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }\n  canvas { width: 100%; height: 330px; background: #0f172a; border-radius: 8px; display: block; }\n  label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 12px; color: #334155; }\n  input[type=range] { width: 100%; margin-top: 4px; accent-color: #1d4ed8; }\n  select { width: 100%; margin-top: 4px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; background: #fff; }\n  .toggle { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; }\n  .btns { display: flex; gap: 8px; margin-top: 14px; }\n  button { flex: 1; padding: 9px 12px; border: 0; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }\n  .primary { background: #1d4ed8; color: #fff; }\n  .secondary { background: #e2e8f0; color: #0f172a; }\n  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }\n  .stat { background: #f1f5f9; padding: 8px 10px; border-radius: 8px; }\n  .stat span { display: block; font-size: 11px; color: #64748b; }\n  .stat strong { font-size: 15px; font-variant-numeric: tabular-nums; color: #0f172a; }\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <div class=\"card\">\n    <h3 style=\"margin:0 0 10px;font-size:16px;\">Simulasi Teori Tumbukan &amp; Laju Reaksi Kimia</h3>\n    <canvas id=\"c\" width=\"560\" height=\"330\"></canvas>\n    <p style=\"margin:10px 0 0;font-size:12px;color:#475569;\">Reaksi: CaCO₃(s) + 2 HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g) &nbsp;|&nbsp; Biru: HCl · Kuning: CaCO₃ · Hijau: Produk CO₂</p>\n  </div>\n  <div class=\"card\">\n    <label>Konsentrasi HCl <span id=\"concVal\">1.0 M</span></label>\n    <input id=\"conc\" type=\"range\" min=\"0.5\" max=\"3.0\" step=\"0.5\" value=\"1.0\" />\n    <label>Suhu Reaksi (T) <span id=\"tempVal\">25 °C</span></label>\n    <input id=\"temp\" type=\"range\" min=\"20\" max=\"80\" step=\"5\" value=\"25\" />\n    <label>Bentuk Padatan CaCO₃</label>\n    <select id=\"surface\">\n      <option value=\"1\">Kepingan Besar (Luas Kecil)</option>\n      <option value=\"1.7\">Butiran Sedang</option>\n      <option value=\"2.5\">Serbuk Halus (Luas Besar)</option>\n    </select>\n    <label class=\"toggle\">\n      <input id=\"catalyst\" type=\"checkbox\" />\n      <span>Gunakan Katalis (Menurunkan Eₐ)</span>\n    </label>\n    <div class=\"btns\">\n      <button class=\"primary\" id=\"startBtn\">Jalankan Reaksi</button>\n      <button class=\"secondary\" id=\"resetBtn\">Reset</button>\n    </div>\n    <div class=\"stats\">\n      <div class=\"stat\"><span>Laju Relatif (v)</span><strong id=\"rateOut\">1.0×</strong></div>\n      <div class=\"stat\"><span>Energi Aktivasi</span><strong id=\"eaOut\">75 kJ/mol</strong></div>\n      <div class=\"stat\"><span>Tumbukan Efektif</span><strong id=\"collOut\">0</strong></div>\n      <div class=\"stat\"><span>Gas CO₂ Terbentuk</span><strong id=\"prodOut\">0%</strong></div>\n    </div>\n  </div>\n</div>\n<script>\n  const canvas = document.getElementById('c');\n  const ctx = canvas.getContext('2d');\n  const concIn = document.getElementById('conc');\n  const tempIn = document.getElementById('temp');\n  const surfIn = document.getElementById('surface');\n  const catIn = document.getElementById('catalyst');\n\n  let particles = [], running = true, collisions = 0, products = 0;\n\n  function getRate() {\n    const c = Number(concIn.value);\n    const t = Number(tempIn.value);\n    const s = Number(surfIn.value);\n    const cat = catIn.checked ? 1.8 : 1.0;\n    const tempFactor = Math.pow(2, (t - 25) / 15);\n    return { c, t, s, cat: catIn.checked, rate: c * s * tempFactor * cat };\n  }\n\n  function initParticles() {\n    const { c, t, s } = getRate();\n    particles = [];\n    collisions = 0;\n    products = 0;\n    const speedBase = 1.2 + (t - 20) * 0.055;\n    const hclCount = Math.round(c * 18);\n    const solidCount = s > 2 ? 14 : s > 1.2 ? 9 : 5;\n\n    for (let i = 0; i < hclCount; i++) {\n      const a = Math.random() * Math.PI * 2;\n      particles.push({\n        kind: 'hcl',\n        x: 24 + Math.random() * (canvas.width - 48),\n        y: 24 + Math.random() * (canvas.height - 48),\n        vx: Math.cos(a) * speedBase,\n        vy: Math.sin(a) * speedBase,\n        r: 6\n      });\n    }\n    for (let i = 0; i < solidCount; i++) {\n      const a = Math.random() * Math.PI * 2;\n      particles.push({\n        kind: 'solid',\n        x: 40 + Math.random() * (canvas.width - 80),\n        y: 40 + Math.random() * (canvas.height - 80),\n        vx: Math.cos(a) * 0.35,\n        vy: Math.sin(a) * 0.35,\n        r: s > 2 ? 7 : s > 1.2 ? 10 : 14\n      });\n    }\n    updateUI();\n  }\n\n  function updateUI() {\n    const p = getRate();\n    document.getElementById('concVal').textContent = p.c.toFixed(1) + ' M';\n    document.getElementById('tempVal').textContent = p.t + ' °C';\n    document.getElementById('rateOut').textContent = p.rate.toFixed(1) + '×';\n    document.getElementById('eaOut').textContent = p.cat ? '42 kJ/mol' : '75 kJ/mol';\n    document.getElementById('collOut').textContent = String(collisions);\n    const pct = Math.min(100, Math.round((products / Math.max(1, particles.length * 0.5)) * 100));\n    document.getElementById('prodOut').textContent = pct + '%';\n  }\n\n  function tick() {\n    ctx.clearRect(0, 0, canvas.width, canvas.height);\n    ctx.strokeStyle = 'rgba(148,163,184,0.12)';\n    for (let x = 40; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }\n    for (let y = 40; y < canvas.height; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }\n\n    const p = getRate();\n    const prob = Math.min(0.95, 0.15 + (p.t - 20) * 0.008 + (p.cat ? 0.35 : 0));\n\n    if (running) {\n      for (const pt of particles) {\n        pt.x += pt.vx;\n        pt.y += pt.vy;\n        if (pt.x < pt.r || pt.x > canvas.width - pt.r) pt.vx *= -1;\n        if (pt.y < pt.r || pt.y > canvas.height - pt.r) pt.vy *= -1;\n      }\n      for (let i = 0; i < particles.length; i++) {\n        if (particles[i].kind !== 'hcl') continue;\n        for (let j = 0; j < particles.length; j++) {\n          if (particles[j].kind !== 'solid') continue;\n          const dx = particles[i].x - particles[j].x;\n          const dy = particles[i].y - particles[j].y;\n          const dist = Math.hypot(dx, dy);\n          if (dist < particles[i].r + particles[j].r) {\n            particles[i].vx *= -1;\n            particles[i].vy *= -1;\n            if (Math.random() < prob) {\n              particles[i].kind = 'co2';\n              collisions++;\n              products++;\n              updateUI();\n            }\n          }\n        }\n      }\n    }\n\n    for (const pt of particles) {\n      ctx.beginPath();\n      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);\n      ctx.fillStyle = pt.kind === 'hcl' ? '#38bdf8' : pt.kind === 'solid' ? '#facc15' : '#34d399';\n      ctx.fill();\n    }\n    requestAnimationFrame(tick);\n  }\n\n  [concIn, tempIn, surfIn, catIn].forEach(el => el.addEventListener('input', initParticles));\n  document.getElementById('startBtn').addEventListener('click', () => { running = !running; document.getElementById('startBtn').textContent = running ? 'Jeda Reaksi' : 'Lanjutkan'; });\n  document.getElementById('resetBtn').addEventListener('click', () => { running = true; document.getElementById('startBtn').textContent = 'Jeda Reaksi'; initParticles(); });\n\n  initParticles();\n  document.getElementById('startBtn').textContent = 'Jeda Reaksi';\n  requestAnimationFrame(tick);\n</script>\n</body>\n</html>",
+      "coverImage": "/src/assets/images/cover_kimia_titrasi_1795331483382.jpg",
+      "summary": "Eksperimen virtual pengaruh konsentrasi HCl, suhu reaksi, luas permukaan CaCO₃, dan katalis terhadap laju pembentukan gas CO₂.",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "mat-2",
+      "title": "Poster Atlas Struktur Atom, Orbital & Ikatan Kimia",
+      "subjectId": "sub-kim-x",
+      "subjectName": "Kimia X · Struktur Atom & Ikatan Kimia",
+      "className": "X MIPA 1",
+      "type": "gambar",
+      "fileUrl": "/src/assets/images/cover_kimia_struktur_1795331483244.jpg",
+      "fileName": "poster-struktur-atom-ikatan.jpg",
+      "coverImage": "/src/assets/images/cover_kimia_struktur_1795331483244.jpg",
+      "summary": "Infografis resolusi tinggi lintasan elektron Bohr, geometri molekul kovalen H₂O & CH₄, dan klasifikasi blok s-p-d-f tabel periodik.",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "mat-3",
+      "title": "E-Book Modul Kimia: Termokimia & Perubahan Entalpi (ΔH)",
+      "subjectId": "sub-kim-xi",
+      "subjectName": "Kimia XI · Termokimia, Laju & Asam-Basa",
+      "className": "XI MIPA 1",
+      "type": "ebook",
+      "fileUrl": "/uploads/mat-3.html",
+      "fileName": "modul-kimia-termokimia.html",
+      "htmlContent": "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n<meta charset=\"UTF-8\" />\n<style>\n  body { font-family: Georgia, serif; max-width: 720px; margin: 0 auto; padding: 36px 28px; background: #fffdf9; color: #1e293b; line-height: 1.75; }\n  h1 { font-family: system-ui, sans-serif; font-size: 26px; color: #0f172a; margin-bottom: 6px; }\n  .subtitle { font-family: system-ui, sans-serif; font-size: 13px; color: #64748b; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 24px; }\n  h2 { font-family: system-ui, sans-serif; font-size: 18px; color: #1d4ed8; margin-top: 28px; }\n  .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px; font-family: system-ui, sans-serif; font-size: 14px; margin: 18px 0; }\n</style>\n</head>\n<body>\n  <h1>E-Book Modul Kimia: Termokimia &amp; Perubahan Entalpi (ΔH)</h1>\n  <div class=\"subtitle\">Kimia SMA Kelas XI · Pengampu: Suharni, S.Pd. · Kurikulum Merdeka</div>\n  <p>Termokimia mengkaji perubahan energi kalor yang menyertai suatu reaksi kimia. Reaksi kimia melibatkan pemutusan ikatan pada pereaksi (membutuhkan energi) dan pembentukan ikatan baru pada produk (melepaskan energi).</p>\n  <h2>1. Reaksi Eksoterm vs Endoterm</h2>\n  <ul>\n    <li><strong>Reaksi Eksoterm (ΔH &lt; 0):</strong> Sistem melepaskan kalor ke lingkungan sehingga suhu lingkungan naik. Contoh: pembakaran bahan bakar dan reaksi netralisasi asam-basa.</li>\n    <li><strong>Reaksi Endoterm (ΔH &gt; 0):</strong> Sistem menyerap kalor dari lingkungan sehingga suhu lingkungan turun. Contoh: fotosintesis dan pelarutan urea dalam air.</li>\n  </ul>\n  <h2>2. Persamaan Kalorimetri &amp; Hukum Hess</h2>\n  <div class=\"box\"><strong>Rumus Kalorimeter:</strong> q = m · c · ΔT &nbsp;|&nbsp; ΔH = −q / mol &nbsp;|&nbsp; Hukum Hess: ΔH_total = Σ ΔH_tahap reaksi</div>\n  <p>Menurut Hukum Hess, perubahan entalpi reaksi hanya bergantung pada keadaan awal dan keadaan akhir, tidak bergantung pada jalannya tahap reaksi.</p>\n  <h2>3. Energi Ikatan Rata-Rata</h2>\n  <p>Perubahan entalpi juga dapat diperkirakan menggunakan data energi ikatan rata-rata dengan persamaan: <strong>ΔH = Σ Energi pemutusan ikatan (reaktan) − Σ Energi pembentukan ikatan (produk)</strong>.</p>\n</body>\n</html>",
+      "summary": "Bahan bacaan lengkap reaksi eksoterm dan endoterm, kalorimetri (q = m·c·ΔT), Hukum Hess, dan energi ikatan rata-rata.",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "mat-4",
+      "title": "Simulasi Laboratorium Virtual: Kurva Titrasi Asam-Basa & pH",
+      "subjectId": "sub-kim-xi",
+      "subjectName": "Kimia XI · Termokimia, Laju & Asam-Basa",
+      "className": "XI MIPA 2",
+      "type": "html",
+      "fileUrl": "/uploads/mat-4.html",
+      "fileName": "simulasi-titrasi-ph.html",
+      "htmlContent": "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<style>\n  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }\n  body { margin: 0; padding: 20px; background: #f8fafc; color: #0f172a; }\n  .grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 270px; gap: 18px; }\n  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }\n  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }\n  canvas { width: 100%; height: 320px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; display: block; }\n  label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 12px; }\n  input[type=range] { width: 100%; accent-color: #1d4ed8; margin-top: 4px; }\n  .ph-box { padding: 12px; background: #f1f5f9; border-radius: 8px; text-align: center; }\n  .ph-val { font-family: ui-monospace, monospace; font-size: 26px; font-weight: 700; color: #0f172a; }\n  .flask { margin: 14px auto 0; width: 96px; height: 96px; border-radius: 50%; border: 3px solid #64748b; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; transition: background-color 0.2s; }\n  .meta { font-size: 12px; color: #475569; margin-top: 12px; line-height: 1.6; }\n</style>\n</head>\n<body>\n<div class=\"grid\">\n  <div class=\"card\">\n    <h3 style=\"margin:0 0 10px;font-size:16px;\">Kurva Titrasi Asam Kuat – Basa Kuat (25 mL HCl 0,1 M + NaOH 0,1 M)</h3>\n    <canvas id=\"g\" width=\"540\" height=\"320\"></canvas>\n    <p style=\"margin:8px 0 0;font-size:12px;color:#475569;\">Indikator Fenolftalein (PP): Tak berwarna pada pH &lt; 8,2 dan merah muda/ungu pada pH &ge; 8,2.</p>\n  </div>\n  <div class=\"card\">\n    <div class=\"ph-box\">\n      <div style=\"font-size:11px;color:#64748b;\">pH Campuran Saat Ini</div>\n      <div class=\"ph-val\" id=\"phOut\">1.00</div>\n      <div id=\"statusOut\" style=\"font-size:12px;font-weight:600;color:#1d4ed8;\">Asam Berlebih</div>\n    </div>\n    <div class=\"flask\" id=\"flask\">Erlenmeyer PP</div>\n    <label>Volume NaOH 0,1 M <span id=\"volOut\">0.0 mL</span></label>\n    <input id=\"vol\" type=\"range\" min=\"0\" max=\"50\" step=\"0.5\" value=\"0\" />\n    <div class=\"meta\" id=\"info\"></div>\n  </div>\n</div>\n<script>\n  const cnv = document.getElementById('g'), ctx = cnv.getContext('2d');\n  const volIn = document.getElementById('vol');\n\n  function calcPH(vNaOH) {\n    const Va = 25, Ma = 0.1, Mb = 0.1;\n    const molH = Va * Ma;\n    const molOH = vNaOH * Mb;\n    const vTot = Va + vNaOH;\n    if (Math.abs(molH - molOH) < 1e-6) return 7.0;\n    if (molH > molOH) {\n      const cH = (molH - molOH) / vTot;\n      return -Math.log10(cH);\n    } else {\n      const cOH = (molOH - molH) / vTot;\n      const pOH = -Math.log10(cOH);\n      return 14 - pOH;\n    }\n  }\n\n  function render() {\n    const v = Number(volIn.value);\n    const ph = calcPH(v);\n    document.getElementById('volOut').textContent = v.toFixed(1) + ' mL';\n    document.getElementById('phOut').textContent = ph.toFixed(2);\n\n    const flask = document.getElementById('flask');\n    const st = document.getElementById('statusOut');\n    if (v < 25) {\n      st.textContent = 'Sebelum Titik Ekuivalen (Asam)';\n      st.style.color = '#1d4ed8';\n      flask.style.backgroundColor = '#eff6ff';\n      flask.style.color = '#1e3a8a';\n    } else if (v === 25) {\n      st.textContent = 'Titik Ekuivalen (Netral, pH = 7,00)';\n      st.style.color = '#059669';\n      flask.style.backgroundColor = '#ecfdf5';\n      flask.style.color = '#065f46';\n    } else {\n      st.textContent = 'Basa Berlebih (PP Merah Muda)';\n      st.style.color = '#be185d';\n      flask.style.backgroundColor = '#fbcfe8';\n      flask.style.color = '#831843';\n    }\n\n    document.getElementById('info').innerHTML =\n      'Mol HCl awal: <strong>2,50 mmol</strong><br/>' +\n      'Mol NaOH masuk: <strong>' + (v * 0.1).toFixed(2) + ' mmol</strong><br/>' +\n      'Titik Ekuivalen: <strong>25,0 mL NaOH</strong>';\n\n    ctx.clearRect(0, 0, cnv.width, cnv.height);\n    const padL = 44, padR = 20, padT = 20, padB = 34;\n    const w = cnv.width - padL - padR, h = cnv.height - padT - padB;\n\n    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;\n    for (let p = 0; p <= 14; p += 2) {\n      const y = padT + h - (p / 14) * h;\n      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + w, y); ctx.stroke();\n      ctx.fillStyle = '#64748b'; ctx.font = '11px monospace'; ctx.fillText(String(p), 16, y + 4);\n    }\n    for (let m = 0; m <= 50; m += 10) {\n      const x = padL + (m / 50) * w;\n      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + h); ctx.stroke();\n      ctx.fillStyle = '#64748b'; ctx.font = '11px monospace'; ctx.fillText(m + 'mL', x - 12, padT + h + 18);\n    }\n\n    // Curve\n    ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 2.5; ctx.beginPath();\n    for (let m = 0; m <= 50; m += 0.25) {\n      const yVal = calcPH(m);\n      const px = padL + (m / 50) * w;\n      const py = padT + h - (yVal / 14) * h;\n      if (m === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);\n    }\n    ctx.stroke();\n\n    // Equivalence guide\n    const eqX = padL + (25 / 50) * w;\n    const eqY = padT + h - (7 / 14) * h;\n    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#10b981'; ctx.beginPath(); ctx.moveTo(eqX, padT); ctx.lineTo(eqX, padT + h); ctx.stroke(); ctx.setLineDash([]);\n    ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(eqX, eqY, 4, 0, Math.PI * 2); ctx.fill();\n\n    // Current cursor\n    const cx = padL + (v / 50) * w;\n    const cy = padT + h - (ph / 14) * h;\n    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();\n  }\n  volIn.addEventListener('input', render);\n  render();\n</script>\n</body>\n</html>",
+      "coverImage": "/src/assets/images/cover_kimia_titrasi_1795331483382.jpg",
+      "summary": "Tambahkan volume NaOH 0,1 M ke dalam HCl 0,1 M untuk mengamati lonjakan pH titik ekuivalen dan perubahan warna indikator PP.",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "mat-5",
+      "title": "Video Konsep Sel Volta, Potensial Elektroda & Elektrolisis",
+      "subjectId": "sub-kim-xii",
+      "subjectName": "Kimia XII · Sifat Koligatif & Elektrokimia",
+      "className": "XII MIPA 1",
+      "type": "video",
+      "fileUrl": "https://www.youtube.com/watch?v=9V-2v2uE0lM",
+      "fileName": "video-elektrokimia-sma",
+      "coverImage": "/src/assets/images/cover_kimia_titrasi_1795331483382.jpg",
+      "summary": "Pembahasan prinsip kerja jembatan garam pada sel Volta Zn-Cu, deret Volta, dan perhitungan hukum Faraday pada elektrolisis.",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    },
+    {
+      "id": "mat-6",
+      "title": "LKPD Praktikum Kimia: Stoikiometri & Laju Reaksi",
+      "subjectId": "sub-kim-xi",
+      "subjectName": "Kimia XI · Termokimia, Laju & Asam-Basa",
+      "className": "XI MIPA 1",
+      "type": "dokumen",
+      "fileUrl": "/uploads/mat-6.html",
+      "fileName": "LKPD-Kimia-Stoikiometri.html",
+      "htmlContent": "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n<meta charset=\"UTF-8\" />\n<style>\n  body { font-family: system-ui, sans-serif; max-width: 740px; margin: 0 auto; padding: 30px; color: #0f172a; background: #fff; line-height: 1.6; }\n  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }\n  th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }\n  th { background: #f1f5f9; }\n</style>\n</head>\n<body>\n  <h2 style=\"margin-top:0;\">Lembar Kerja Peserta Didik (LKPD) — Stoikiometri &amp; Laju Reaksi Kimia</h2>\n  <p><strong>Mata Pelajaran:</strong> Kimia SMA Kelas XI &nbsp;|&nbsp; <strong>Guru:</strong> Suharni, S.Pd. &nbsp;|&nbsp; <strong>Alokasi:</strong> 2 × 45 Menit</p>\n  <p><strong>Tujuan Pembelajaran:</strong> Peserta didik mampu menentukan pereaksi pembatas, menghitung volume gas hasil reaksi pada STP, serta menganalisis faktor konsentrasi, luas permukaan, dan suhu terhadap laju reaksi kimia.</p>\n  <table>\n    <thead><tr><th>No</th><th>Percobaan / Soal Diskusi</th><th>Pertanyaan Analisis</th></tr></thead>\n    <tbody>\n      <tr><td>1</td><td>Reaksi 5,4 g logam Aluminium (Ar Al = 27) dengan larutan HCl berlebih menghasilkan AlCl₃ dan gas H₂.</td><td>Tuliskan persamaan reaksi setara dan hitung volume gas H₂ pada keadaan STP (22,4 L/mol).</td></tr>\n      <tr><td>2</td><td>Perbandingan batu pualam (CaCO₃) serbuk vs kepingan dalam HCl 1 M.</td><td>Catat waktu habis bereaksi dan jelaskan pengaruh luas permukaan bidang sentuh berdasarkan teori tumbukan.</td></tr>\n      <tr><td>3</td><td>Setiap kenaikan suhu 10°C, laju reaksi meningkat 2 kali lipat dari semula.</td><td>Jika pada suhu 25°C reaksi berlangsung selama 48 detik, tentukan lama reaksi pada suhu 55°C.</td></tr>\n    </tbody>\n  </table>\n</body>\n</html>",
+      "summary": "Lembar kerja praktikum reaksi CaCO₃ + HCl, perhitungan pereaksi pembatas, dan analisis data kenaikan suhu.",
+      "createdBy": "Suharni, S.Pd.",
+      "createdAt": "2026-11-22T11:51:09.602Z"
+    }
+  ],
+  "quizzes": [],
+  "results": [],
+  "sheetsConfig": {
+    "url": "https://script.google.com/macros/s/AKfycbwH7RoPHmj6fwqEnFUGuwDJJjCHNn95YwbW-Z2hd-X1amadbwXBo0C1QzItn54pybax/exec",
+    "secret": "085255142450",
+    "lastSyncAt": "2026-11-23T22:04:12.525Z",
+    "lastSyncStatus": "ok",
+    "lastSyncMessage": "Data disinkronkan otomatis dari Google Sheets",
+    "spreadsheetName": "Tugas Ibu Suha"
+  }
+}
