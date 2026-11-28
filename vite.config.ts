@@ -19,7 +19,7 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const rootDir = import.meta.dirname || __dirname;
+          const rootDir = import.meta.dirname;
           const distDir = path.resolve(rootDir, 'dist');
           const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
@@ -34,7 +34,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {
